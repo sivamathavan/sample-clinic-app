@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Svasthira Clinic — Management System | Rturox Tech Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gd:#1a3c2e;--gm:#2d6a4f;--gs:#52b788;--gold:#c9a84c;--gl:#f0d080;
+  --cream:#faf7f0;--bg:#f4f1ea;--white:#fff;--text:#1c1c1c;--muted:#6b7280;
+  --border:#e0ddd5;--danger:#e05c5c;--info:#4a90d9;--sw:230px;
+  --sidebar-text:rgba(255,255,255,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh;display:flex;flex-direction:column;}
+
+/* ─── TOPBAR ─── */
+.topbar{display:flex;align-items:center;background:var(--gd);padding:0 20px;gap:4px;height:52px;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.3);z-index:200;}
+.tb-brand{font-family:'Playfair Display',serif;color:var(--gold);font-size:16px;margin-right:14px;white-space:nowrap;letter-spacing:.3px;}
+.tb-sep{width:1px;height:22px;background:rgba(255,255,255,.15);margin:0 4px;}
+.vbtn{padding:0 16px;color:var(--sidebar-text);cursor:pointer;font-size:12px;font-weight:600;border:none;background:none;border-bottom:3px solid transparent;height:52px;transition:.2s;white-space:nowrap;}
+.vbtn:hover{color:#fff;}
+.vbtn.active{color:var(--gl);border-bottom-color:var(--gold);}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.tb-clinic{color:rgba(255,255,255,.35);font-size:10px;letter-spacing:.5px;}
+.wm{background:rgba(201,168,76,.15);color:var(--gold);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.8px;border:1px solid rgba(201,168,76,.3);}
+
+/* ─── LAYOUT ─── */
+.app-body{display:flex;flex:1;overflow:hidden;}
+.view{display:none;flex:1;overflow:hidden;}
+.view.active{display:flex;}
+
+/* ─── SIDEBAR ─── */
+.sidebar{width:var(--sw);background:var(--gd);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;border-right:1px solid rgba(255,255,255,.06);}
+.sb-clinic{padding:16px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-name{font-family:'Playfair Display',serif;color:var(--gold);font-size:14px;}
+.sb-sub{color:rgba(255,255,255,.3);font-size:10px;margin-top:3px;}
+.sb-badge{display:inline-block;background:rgba(82,183,136,.2);color:var(--gs);font-size:9px;padding:2px 8px;border-radius:10px;margin-top:6px;font-weight:700;}
+.sb-sec{color:rgba(255,255,255,.22);font-size:9px;letter-spacing:1.2px;padding:14px 18px 4px;text-transform:uppercase;font-weight:700;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;color:var(--sidebar-text);font-size:12.5px;cursor:pointer;transition:.15s;border-left:3px solid transparent;user-select:none;}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#fff;}
+.nav-item.active{background:rgba(82,183,136,.12);color:#fff;border-left-color:var(--gs);}
+.ni{font-size:15px;width:20px;text-align:center;flex-shrink:0;}
+.nb{display:inline-block;background:var(--danger);color:#fff;font-size:9px;padding:1px 6px;border-radius:10px;margin-left:auto;font-weight:800;}
+.sb-footer{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);}
+.sb-user{display:flex;align-items:center;gap:9px;}
+.sb-av{width:32px;height:32px;border-radius:50%;background:var(--gm);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;}
+.sb-un{color:#fff;font-size:12px;font-weight:600;}
+.sb-ur{color:rgba(255,255,255,.35);font-size:10px;}
+
+/* ─── MAIN ─── */
+.main{flex:1;overflow-y:auto;padding:24px;background:var(--bg);}
+
+/* ─── PAGE HEADER ─── */
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;}
+.ph h2{font-size:20px;font-weight:800;color:var(--text);}
+.ph .sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.ph-actions{display:flex;gap:8px;flex-shrink:0;}
+
+/* ─── STAT CARDS ─── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.sc{background:var(--white);border-radius:14px;padding:18px 20px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:2px 0 0 2px;}
+.sc-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:7px;}
+.sc-val{font-size:28px;font-weight:800;line-height:1;}
+.sc-sub{font-size:11px;color:var(--muted);margin-top:5px;}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-top:6px;font-weight:700;}
+.bg{background:#d1fae5;color:#065f46;} .by{background:#fef3c7;color:#92400e;}
+.br{background:#fee2e2;color:#991b1b;} .bb{background:#dbeafe;color:#1e40af;}
+.bp{background:#ede9fe;color:#5b21b6;}
+
+/* ─── CARDS ─── */
+.card{background:var(--white);border-radius:14px;border:1px solid var(--border);margin-bottom:18px;overflow:hidden;}
+.card-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);}
+.ct{font-size:13px;font-weight:700;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+/* ─── BUTTONS ─── */
+.btn{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:.15s;white-space:nowrap;}
+.btn-p{background:var(--gm);color:#fff;} .btn-p:hover{background:var(--gd);}
+.btn-o{background:transparent;border:1px solid var(--border);color:var(--muted);} .btn-o:hover{border-color:var(--gm);color:var(--gm);}
+.btn-d{background:#fee2e2;color:#991b1b;border:none;} .btn-d:hover{background:#fecaca;}
+.btn-g{background:#d1fae5;color:#065f46;border:none;} .btn-g:hover{background:#a7f3d0;}
+.btn-y{background:#fef3c7;color:#92400e;border:none;}
+.btn-sm{padding:4px 10px;font-size:10px;}
+
+/* ─── TABLE ─── */
+table{width:100%;border-collapse:collapse;}
+th{background:#f9f8f5;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;padding:10px 14px;text-align:left;}
+td{padding:11px 14px;font-size:12.5px;border-top:1px solid var(--border);vertical-align:middle;}
+tr:hover td{background:#fafaf7;}
+.td-actions{display:flex;gap:6px;align-items:center;}
+
+/* ─── PILLS ─── */
+.pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:700;}
+.pill-g{background:#d1fae5;color:#065f46;} .pill-y{background:#fef3c7;color:#92400e;}
+.pill-b{background:#dbeafe;color:#1e40af;} .pill-r{background:#fee2e2;color:#991b1b;}
+.pill-p{background:#ede9fe;color:#5b21b6;} .pill-o{background:#ffedd5;color:#9a3412;}
+
+/* ─── AVATAR ─── */
+.av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;margin-right:8px;vertical-align:middle;flex-shrink:0;}
+
+/* ─── FORMS ─── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg.third{grid-column:span 1;}
+label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+input,select,textarea{padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:.15s;background:var(--white);color:var(--text);}
+input:focus,select:focus,textarea:focus{border-color:var(--gm);box-shadow:0 0 0 3px rgba(45,106,79,.1);}
+textarea{resize:vertical;min-height:75px;}
+.form-actions{display:flex;gap:10px;padding:0 18px 18px;justify-content:flex-end;border-top:1px solid var(--border);padding-top:14px;}
+
+/* ─── MODALS ─── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:600;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;width:580px;max-width:96vw;max-height:88vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.35);}
+.modal-lg{width:660px;}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--white);z-index:1;}
+.modal-hd h3{font-size:16px;font-weight:800;}
+.xbtn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;}
+.xbtn:hover{background:#f0f0f0;color:var(--text);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--gd);color:#fff;padding:12px 24px;border-radius:30px;font-size:13px;font-weight:600;z-index:9999;transition:.35s cubic-bezier(.34,1.56,.64,1);opacity:0;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ─── SEARCH BAR ─── */
+.sbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.sbar input{flex:1;min-width:200px;max-width:320px;}
+.sbar select{padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;}
+
+/* ─── DETAIL ROWS ─── */
+.drow{display:flex;gap:6px;padding:10px 18px;border-top:1px solid var(--border);font-size:12.5px;}
+.dl{color:var(--muted);width:150px;flex-shrink:0;font-weight:500;}
+.dv{font-weight:600;}
+
+/* ─── BILL LINE ─── */
+.bill-line{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--border);font-size:12.5px;}
+
+/* ─── TIME SLOTS ─── */
+.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px 18px;}
+.slot{padding:10px 6px;border-radius:9px;border:1.5px solid var(--border);text-align:center;font-size:11px;font-weight:700;cursor:pointer;transition:.15s;line-height:1.3;}
+.slot.avail{background:var(--white);color:var(--gm);}
+.slot.avail:hover{background:#d1fae5;border-color:var(--gs);}
+.slot.booked{background:#f9f8f5;color:var(--muted);cursor:not-allowed;opacity:.6;}
+.slot.selected{background:var(--gm);color:#fff;border-color:var(--gm);}
+.slot-sub{font-size:9px;opacity:.7;display:block;margin-top:2px;}
+
+/* ─── CHARTS ─── */
+.bar-chart{padding:16px 18px;}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.blbl{width:110px;font-size:11px;color:var(--muted);text-align:right;flex-shrink:0;}
+.btrack{flex:1;background:#f0ede6;border-radius:6px;height:22px;overflow:hidden;}
+.bfill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:10px;font-size:10px;font-weight:800;color:#fff;transition:width .6s ease;}
+.bval{font-size:11px;font-weight:700;width:55px;flex-shrink:0;}
+
+/* ─── PATIENT DETAIL MODAL TABS ─── */
+.pdtabs{display:flex;border-bottom:1px solid var(--border);padding:0 18px;background:var(--white);}
+.pdtab{padding:11px 16px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:.15s;}
+.pdtab.active{color:var(--gm);border-bottom-color:var(--gm);}
+.pdpanel{display:none;padding:18px;}
+.pdpanel.active{display:block;}
+
+/* ─── BILL ITEMS ─── */
+.bi-row{display:flex;gap:8px;margin-bottom:7px;align-items:center;}
+.bi-row input{padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;font-family:'Inter',sans-serif;}
+
+/* ─── EMPTY STATE ─── */
+.empty{text-align:center;padding:48px 20px;color:var(--muted);}
+.ei{font-size:44px;margin-bottom:10px;}
+.et{font-size:13px;}
+
+/* ─── NOTIF DOT ─── */
+.ndot{display:inline-block;width:7px;height:7px;background:var(--danger);border-radius:50%;margin-left:4px;vertical-align:middle;}
+
+/* ─── PATIENT CARD (alt view) ─── */
+.pcard{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:8px;}
+
+/* ─── TREATMENT CARD ─── */
+.tcard-item{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-top:1px solid var(--border);}
+
+/* ─── INVOICE PRINT ─── */
+@media print{
+  .topbar,.sidebar,.ph-actions,.btn,select{display:none!important;}
+  .main{padding:0!important;}
+  .card{box-shadow:none!important;border:1px solid #ccc!important;}
+}
+
+/* ─── MOBILE VIEW ─── */
+#view-mobile{background:#0f172a;overflow-y:auto;flex-direction:column;align-items:center;padding:28px 20px 40px;}
+.phone-row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.phone{width:230px;border-radius:38px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 6px #1e293b,0 0 0 8px #0f172a;flex-shrink:0;}
+.pscreen{background:var(--cream);}
+.pnotch{background:var(--gd);height:28px;display:flex;align-items:center;justify-content:center;}
+.pnp{width:70px;height:13px;background:#000;border-radius:7px;}
+.pheader{background:var(--gd);padding:12px 15px 15px;color:#fff;}
+.pheader-sm{background:var(--gm);color:#fff;padding:12px 15px 15px;}
+.pgreeting{font-size:10px;opacity:.5;}
+.ptitle{font-size:15px;font-weight:700;font-family:'Playfair Display',serif;margin-top:2px;}
+.pbadge{display:inline-block;background:rgba(255,255,255,.12);border-radius:10px;font-size:9px;padding:3px 9px;margin-top:6px;color:var(--gl);}
+.pbody{padding:10px;}
+.psec-lbl{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;margin-top:10px;}
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;}
+.qa{background:var(--white);border-radius:9px;padding:9px 4px;text-align:center;font-size:8px;color:var(--muted);font-weight:700;border:1px solid var(--border);}
+.qi{font-size:17px;display:block;margin-bottom:2px;}
+.appc{background:var(--white);border-radius:9px;padding:10px 11px;margin-bottom:7px;border-left:3px solid var(--gs);box-shadow:0 1px 5px rgba(0,0,0,.06);}
+.appc-t{font-size:11px;font-weight:700;color:var(--gd);}
+.appc-m{font-size:9px;color:var(--muted);margin-top:2px;}
+.pnav{background:var(--white);display:flex;border-top:1px solid var(--border);padding:7px 0;}
+.pnavi{flex:1;text-align:center;font-size:8px;color:var(--muted);font-weight:700;}
+.pnavi.a{color:var(--gm);}
+.pni{font-size:17px;display:block;}
+.bc-m{background:var(--white);border-radius:9px;padding:10px 11px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+.bc-t{font-size:10px;font-weight:700;} .bc-d{font-size:8px;color:var(--muted);} .bc-r{font-size:12px;font-weight:800;color:var(--gm);}
+.doc-header{background:#1a3c2e;padding:12px 15px 14px;color:#fff;}
+.doc-role{display:inline-block;background:var(--gold);color:#000;font-size:8px;padding:2px 9px;border-radius:8px;font-weight:800;}
+.doc-name{font-size:14px;font-weight:700;margin-top:6px;}
+.doc-spec{font-size:9px;opacity:.5;}
+.today-strip{background:var(--gm);color:#fff;padding:8px 13px;display:flex;justify-content:space-between;font-size:10px;}
+.ts-cnt{font-weight:900;font-size:17px;line-height:1.1;}
+.prow{display:flex;align-items:center;gap:8px;padding:8px 11px;border-bottom:1px solid var(--border);background:var(--white);}
+.pav{width:27px;height:27px;border-radius:50%;font-size:9px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pnm{font-size:10px;font-weight:700;} .ptx{font-size:8px;color:var(--muted);}
+.ptm{font-size:9px;color:var(--gm);font-weight:800;margin-left:auto;}
+.rxcard{background:var(--white);border-radius:9px;margin:7px 11px;padding:10px;box-shadow:0 1px 5px rgba(0,0,0,.06);border-top:3px solid var(--gold);}
+.rxcard-t{font-size:10px;font-weight:800;color:var(--gd);}
+.rxline{font-size:8.5px;color:var(--muted);margin-top:3px;}
+.rxline span{color:var(--text);font-weight:700;}
+.bill-header{background:#2d6a4f;padding:12px 15px 14px;color:#fff;}
+.bh-t{font-size:14px;font-weight:700;} .bh-s{font-size:9px;opacity:.5;margin-top:2px;}
+.inv-card{background:var(--white);border-radius:9px;margin:8px 11px;overflow:hidden;box-shadow:0 1px 7px rgba(0,0,0,.08);}
+.inv-head{background:var(--gd);color:#fff;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;}
+.inv-no{font-size:9px;opacity:.6;} .inv-amt{font-size:15px;font-weight:900;color:var(--gl);}
+.inv-row{display:flex;justify-content:space-between;padding:5px 11px;font-size:9px;border-bottom:1px solid var(--border);}
+.inv-lbl{color:var(--muted);} .inv-val{font-weight:700;}
+.inv-total{display:flex;justify-content:space-between;padding:8px 11px;font-size:10px;font-weight:900;background:#f0fdf4;}
+.pay-btn{display:block;background:var(--gm);color:#fff;text-align:center;padding:9px;font-size:11px;font-weight:800;cursor:pointer;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;width:100%;margin-top:24px;}
+.fc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;}
+.fi{font-size:28px;margin-bottom:8px;} .ft{font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;}
+.fd{font-size:10px;color:rgba(255,255,255,.4);line-height:1.6;}
+.mob-lbl{color:rgba(255,255,255,.3);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;text-align:center;}
+.cta-block{background:var(--gd);text-align:center;padding:32px 24px;width:100%;margin-top:28px;border-radius:16px;max-width:820px;}
+.cta-t{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:8px;}
+.cta-s{color:rgba(255,255,255,.5);font-size:12px;margin-bottom:18px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cta-btn{padding:11px 26px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;}
+.cta-p{background:var(--gold);color:var(--gd);border:none;}
+.cta-s2{background:transparent;border:2px solid rgba(255,255,255,.25);color:#fff;}
+.cta-note{font-size:11px;color:rgba(255,255,255,.25);margin-top:14px;}
+
+
+/* ─── STOCK / INVENTORY ─── */
+.stock-low{background:#fee2e2;}
+
+/* ─── ZOHO BILLING FORM STYLE ─── */
+.zoho-form {
+  padding: 24px 28px;
+}
+.zoho-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+.zoho-row-top {
+  align-items: flex-start;
+}
+.zoho-lbl {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #555;
+  text-align: left;
+}
+.zoho-lbl-req::after {
+  content: " *";
+  color: var(--danger);
+  font-weight: bold;
+}
+.zoho-input-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.zoho-input-group input, .zoho-input-group select, .zoho-input-group textarea {
+  flex: 1;
+}
+.zoho-input-group .salutation {
+  flex: 0 0 90px;
+}
+.zoho-tabs {
+  display: flex;
+  border-bottom: 1.5px solid var(--border);
+  margin-top: 24px;
+  margin-bottom: 20px;
+  gap: 8px;
+}
+.zoho-tab {
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  user-select: none;
+}
+.zoho-tab:hover {
+  color: var(--text);
+}
+.zoho-tab.active {
+  color: var(--info);
+  border-bottom-color: var(--info);
+}
+.zoho-panel {
+  display: none;
+}
+.zoho-panel.active {
+  display: block;
+}
+.zoho-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  padding: 16px 28px 24px;
+  border-top: 1.5px solid var(--border);
+  background: #fcfbf8;
+  border-radius: 0 0 16px 16px;
+}
+.zoho-actions .btn-save {
+  background: #2d6a4f;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+}
+.zoho-actions .btn-save:hover {
+  background: #1a3c2e;
+}
+.address-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.address-col h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--gm);
+}
+.dynamic-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.dynamic-table th {
+  background: #faf9f6;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+.dynamic-table td {
+  padding: 8px 12px;
+}
+.dynamic-table input, .dynamic-table select {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+/* ─── RESPONSIVE ─── */
+.menu-toggle {
+  display: none;
+}
+
+@media(max-width:900px){
+  .three-col{grid-template-columns:1fr 1fr;}
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    margin-right: 12px;
+    outline: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+  }
+  .menu-toggle:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  
+  .sidebar {
+    position: fixed;
+    top: 52px;
+    bottom: 0;
+    left: 0;
+    z-index: 500;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.25);
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .ph {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  
+  .ph-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .ph-actions .btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  
+  .two-col, .three-col {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  
+  /* Zoho forms stacked on mobile */
+  .zoho-row {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+  
+  .zoho-lbl {
+    text-align: left !important;
+    padding-bottom: 2px;
+  }
+  
+  .zoho-form {
+    padding: 16px 16px !important;
+  }
+  
+  .zoho-actions {
+    padding: 12px 16px 16px !important;
+  }
+  
+  .address-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  
+  .slot-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .vbtn {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  
+  .tb-right {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .main {
+    padding: 16px !important;
+  }
+  
+  .sbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .sbar input {
+    max-width: none;
+  }
+  
+  .slot-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="tb-brand">✦ Rturox</div>
+  <div class="tb-sep"></div>
+  <button class="vbtn active" onclick="switchView('web',this)">🖥 Web Dashboard</button>
+  <button class="vbtn" onclick="switchView('mobile',this)">📱 Mobile App</button>
+  <div class="tb-right">
+    <div class="tb-clinic">SVASTHIRA CLINIC</div>
+    <div class="wm">DEMO · RTUROX</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- APP BODY -->
+<div class="app-body">
+
+<!-- ══════════════════════════════════════
+     WEB VIEW
+══════════════════════════════════════ -->
+<div class="view active" id="view-web">
+  <nav class="sidebar">
+    <div class="sb-clinic">
+      <div class="sb-name">Svasthira Clinic</div>
+      <div class="sb-sub">Ayurveda · Vadavalli, Coimbatore</div>
+      <div class="sb-badge">● Live Demo</div>
+    </div>
+    <div class="sb-sec">Main</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="ni">🏠</span>Dashboard</div>
+    <div class="nav-item" onclick="showPage('patients',this)"><span class="ni">👥</span>Patients</div>
+    <div class="nav-item" onclick="showPage('appointments',this)"><span class="ni">📅</span>Appointments<span class="nb">5</span></div>
+    <div class="sb-sec">Clinical</div>
+    <div class="nav-item" onclick="showPage('treatments',this)"><span class="ni">🌿</span>Treatments</div>
+    <div class="nav-item" onclick="showPage('prescriptions',this)"><span class="ni">💊</span>Prescriptions</div>
+    <div class="nav-item" onclick="showPage('inventory',this)"><span class="ni">📦</span>Inventory<span class="nb ndot" style="background:var(--gold);width:7px;height:7px;padding:0;margin-left:auto"></span></div>
+    <div class="sb-sec">Finance</div>
+    <div class="nav-item" onclick="showPage('billing',this)"><span class="ni">🧾</span>Billing<span class="nb">2</span></div>
+    <div class="nav-item" onclick="showPage('expenses',this)"><span class="ni">💸</span>Expenses</div>
+    <div class="nav-item" onclick="showPage('reports',this)"><span class="ni">📊</span>Reports</div>
+    <div class="sb-sec">Admin</div>
+    <div class="nav-item" onclick="showPage('staff',this)"><span class="ni">👨⚕️</span>Staff</div>
+    <div class="nav-item" onclick="showPage('settings',this)"><span class="ni">⚙️</span>Settings</div>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-av">DS</div>
+        <div><div class="sb-un">Dr. Svasthira</div><div class="sb-ur">Chief Doctor</div></div>
+      </div>
+    </div>
+  </nav>
+  <div class="main" id="main-content"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MOBILE VIEW
+══════════════════════════════════════ -->
+<div class="view" id="view-mobile">
+  <div class="mob-lbl" style="padding-top:4px;width:100%">📱 Mobile App Preview — Patient & Staff Portals</div>
+  <div class="phone-row">
+    <!-- Patient App -->
+    <div>
+      <div class="mob-lbl">Patient Portal</div>
+      <div class="phone"><div class="pscreen">
+        <div class="pnotch"><div class="pnp"></div></div>
+        <div class="pheader">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+            <div class="pgreeting">Good Morning 🌿</div>
+            <div style="font-size:7.5px; background:rgba(255,255,255,0.15); padding:2px 5px; border-radius:4px; cursor:pointer; color:#fff; font-weight:700; border:1px solid rgba(255,255,255,0.2)" onclick="switchView('web')">🖥️ Desktop</div>
+          </div>
+          <div class="ptitle">Rajan Kumar</div>
+          <div class="pbadge">Svasthira Clinic · Vadavalli</div>
+        </div>
+        <div class="pbody">
+          <div class="psec-lbl">Quick Actions</div>
+          <div class="qa-grid">
+            <div class="qa"><span class="qi">📅</span>Book Appt</div>
+            <div class="qa"><span class="qi">📋</span>Records</div>
+            <div class="qa"><span class="qi">🧾</span>Bills</div>
+            <div class="qa"><span class="qi">💊</span>Medicines</div>
+            <div class="qa"><span class="qi">📞</span>Call</div>
+            <div class="qa"><span class="qi">💬</span>WhatsApp</div>
+          </div>
+          <div class="psec-lbl">Upcoming</div>
+          <div id="mob-pat-upcoming">
+            <div class="appc">
+              <span class="pill pill-b" style="font-size:8px;float:right">Tomorrow</span>
+              <div class="appc-t">Panchakarma Session 3</div>
+              <div class="appc-m">📅 11 Jun · 10:00 AM · Dr. Svasthira</div>
+            </div>
+            <div class="appc" style="border-left-color:var(--gold)">
+              <span class="pill pill-y" style="font-size:8px;float:right">Next Week</span>
+              <div class="appc-t">Follow-up · L4-L5 Spine</div>
+              <div class="appc-m">📅 16 Jun · 3:00 PM</div>
+            </div>
+          </div>
+          <div class="psec-lbl">Recent Bills</div>
+          <div id="mob-pat-bills">
+            <div class="bc-m"><div><div class="bc-t">Panchakarma · INV-0312</div><div class="bc-d">09 Jun 2025</div></div><div class="bc-r">₹3,500 ✓</div></div>
+            <div class="bc-m"><div><div class="bc-t">Spine · INV-0308</div><div class="bc-d">01 Jun 2025</div></div><div class="bc-r" style="color:var(--gold)">₹4,200 ⏳</div></div>
+          </div>
+        </div>
+        <div class="pnav">
+          <div class="pnavi a"><span class="pni">🏠</span>Home</div>
+          <div class="pnavi"><span class="pni">📅</span>Appts</div>
+          <div class="pnavi"><span class="pni">📋</span>Records</div>
+          <div class="pnavi"><span class="pni">👤</span>Profile</div>
+        </div>
+      </div></div>
+    </div>
+    <!-- Doctor App -->
+    <div>
+      <div class="mob-lbl">Staff Portal (Doctor)</div>
+      <div class="phone"><div class="pscreen">
+        <div class="pnotch"><div class="pnp"></div></div>
+        <div class="doc-header">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+            <div class="doc-role">DOCTOR</div>
+            <div style="font-size:7.5px; background:rgba(255,255,255,0.15); padding:2px 5px; border-radius:4px; cursor:pointer; color:#fff; font-weight:700; border:1px solid rgba(255,255,255,0.2)" onclick="switchView('web')">🖥️ Desktop</div>
+          </div>
+          <div class="doc-name">Dr. Svasthira</div>
+          <div class="doc-spec">Ayurveda · Varma · Panchakarma</div>
+        </div>
+        <div class="today-strip">
+          <div>Today<br><div class="ts-cnt" id="mob-doc-queue-count">14</div></div>
+          <div style="text-align:right">Revenue<br><div class="ts-cnt" id="mob-doc-revenue" style="color:var(--gl)">₹8,400</div></div>
+        </div>
+        <div style="background:var(--cream);padding:7px 11px 4px"><div class="psec-lbl">Today's Queue</div></div>
+        <div id="mob-doc-queue">
+          <div class="prow"><div class="pav" style="background:#2d6a4f">RK</div><div><div class="pnm">Rajan Kumar · 52M</div><div class="ptx">Panchakarma — Session 3</div></div><div class="ptm">10:00</div></div>
+          <div class="prow" style="background:#f0fdf4"><div class="pav" style="background:#4a90d9">PM</div><div><div class="pnm">Priya M. · 34F</div><div class="ptx">Back Pain Therapy</div></div><div class="ptm" style="color:var(--info)">NOW ●</div></div>
+          <div class="prow"><div class="pav" style="background:#7c3aed">SV</div><div><div class="pnm">Suresh Velu · 45M</div><div class="ptx">Varma Therapy</div></div><div class="ptm">1:00</div></div>
+          <div class="prow"><div class="pav" style="background:#c9a84c;color:#333">LN</div><div><div class="pnm">Lakshmi N. · 41F</div><div class="ptx">Weight Reduction</div></div><div class="ptm">3:30</div></div>
+        </div>
+        <div style="background:var(--cream);padding:7px 11px 4px"><div class="psec-lbl">Last Prescription</div></div>
+        <div id="mob-doc-rx">
+          <div class="rxcard">
+            <div class="rxcard-t">Priya M. — Back Pain Rx</div>
+            <div class="rxline">• <span>Dashamoola Kashayam</span> 15ml × 2/day</div>
+            <div class="rxline">• <span>Mahanarayana Taila</span> External</div>
+            <div class="rxline">• <span>Ksheerabala 101</span> 1 cap at night</div>
+            <div style="font-size:8px;color:var(--muted);margin-top:5px">Next review: 16 Jun 2025</div>
+          </div>
+        </div>
+        <div class="pnav">
+          <div class="pnavi a"><span class="pni">📋</span>Queue</div>
+          <div class="pnavi"><span class="pni">👥</span>Patients</div>
+          <div class="pnavi"><span class="pni">📊</span>Reports</div>
+          <div class="pnavi"><span class="pni">⚙️</span>Settings</div>
+        </div>
+      </div></div>
+    </div>
+    <!-- Billing App -->
+    <div>
+      <div class="mob-lbl">Staff Portal (Billing)</div>
+      <div class="phone"><div class="pscreen">
+        <div class="pnotch"><div class="pnp"></div></div>
+        <div class="bill-header">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+            <div class="bh-t">🧾 Billing</div>
+            <div style="font-size:7.5px; background:rgba(255,255,255,0.15); padding:2px 5px; border-radius:4px; cursor:pointer; color:#fff; font-weight:700; border:1px solid rgba(255,255,255,0.2)" onclick="switchView('web')">🖥️ Desktop</div>
+          </div>
+          <div class="bh-s">Svasthira Clinic · June 2025</div>
+        </div>
+        <div style="background:var(--cream);padding:7px 11px 4px"><div class="psec-lbl">Invoice INV-2025-0312</div></div>
+        <div class="inv-card">
+          <div class="inv-head"><div><div class="inv-no">INV-2025-0312</div><div style="font-size:11px;font-weight:700;margin-top:1px">Rajan Kumar</div></div><div class="inv-amt">₹3,500</div></div>
+          <div class="inv-row"><span class="inv-lbl">Panchakarma × 5</span><span class="inv-val">₹3,000</span></div>
+          <div class="inv-row"><span class="inv-lbl">Herbal Medicines</span><span class="inv-val">₹350</span></div>
+          <div class="inv-row"><span class="inv-lbl">Consultation</span><span class="inv-val">₹150</span></div>
+          <div class="inv-row"><span class="inv-lbl">GST (Healthcare 0%)</span><span class="inv-val">₹0</span></div>
+          <div class="inv-total"><span>Total Payable</span><span style="color:var(--gm)">₹3,500</span></div>
+          <div class="pay-btn">✅ Mark as Paid</div>
+        </div>
+        <div style="background:var(--cream);padding:7px 11px 4px"><div class="psec-lbl">Pending Payments</div></div>
+        <div id="mob-bill-pending">
+          <div class="prow" style="background:var(--white)"><div class="pav" style="background:#e05c5c">AK</div><div><div class="pnm">Arjun K. — INV-0309</div><div class="ptx">Spine · Due today</div></div><div class="ptm" style="color:var(--danger)">₹4,200</div></div>
+          <div class="prow" style="background:var(--white)"><div class="pav" style="background:#4a90d9">PM</div><div><div class="pnm">Priya M. — INV-0311</div><div class="ptx">Back Pain · 3 sessions</div></div><div class="ptm" style="color:var(--danger)">₹1,800</div></div>
+        </div>
+        <div style="padding:9px 11px;background:var(--cream)"><div style="background:var(--gm);color:#fff;text-align:center;padding:9px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer" onclick="openBillModal()">+ Generate New Invoice</div></div>
+        <div class="pnav">
+          <div class="pnavi"><span class="pni">🏠</span>Home</div>
+          <div class="pnavi a"><span class="pni">🧾</span>Billing</div>
+          <div class="pnavi"><span class="pni">📊</span>Reports</div>
+          <div class="pnavi"><span class="pni">⚙️</span>Settings</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="feat-grid">
+    <div class="fc"><div class="fi">🏥</div><div class="ft">Clinic Management</div><div class="fd">Patients, appointments, treatment history, prescriptions</div></div>
+    <div class="fc"><div class="fi">🧾</div><div class="ft">GST Billing</div><div class="fd">Auto invoices, UPI/cash, GST reports, payment tracking</div></div>
+    <div class="fc"><div class="fi">📱</div><div class="ft">Patient App</div><div class="fd">Book appointments, view prescriptions, pay bills online</div></div>
+    <div class="fc"><div class="fi">👨⚕️</div><div class="ft">Doctor Dashboard</div><div class="fd">Daily queue, patient history, digital prescriptions</div></div>
+    <div class="fc"><div class="fi">📊</div><div class="ft">Analytics</div><div class="fd">Revenue trends, treatment stats, retention insights</div></div>
+    <div class="fc"><div class="fi">🔔</div><div class="ft">WhatsApp Alerts</div><div class="fd">Auto appointment reminders & payment notifications</div></div>
+  </div>
+
+  <div class="cta-block">
+    <div class="cta-t">Build This for Svasthira Clinic 🌿</div>
+    <div class="cta-s">Custom software · GST billing · Android + iOS app · Delivered in 45 days</div>
+    <div class="cta-btns">
+      <button class="cta-btn cta-p" onclick="showToast('📞 Calling +91 63811 69124...')">📞 Book a Call</button>
+      <button class="cta-btn cta-s2" onclick="showToast('💬 Opening WhatsApp...')">💬 WhatsApp Us</button>
+    </div>
+    <div class="cta-note">Rturox Tech Studio · Coimbatore · rturox.com · +91 63811 69124</div>
+  </div>
+</div><!-- end view-mobile -->
+
+</div><!-- end app-body -->
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- New Patient -->
+<div class="modal-bg" id="m-patient">
+  <div class="modal modal-lg" style="width: 720px;">
+    <div class="modal-hd"><h3 id="m-patient-title">New Patient</h3><button class="xbtn" onclick="closeModal('m-patient')">✕</button></div>
+    
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl">Customer Type</div>
+        <div class="zoho-input-group" style="gap: 20px; font-size: 13.5px; font-weight: 500;">
+          <label style="display:flex; align-items:center; gap: 6px; text-transform:none; letter-spacing:0;"><input type="radio" name="pt-type" value="Individual" checked style="width:16px;height:16px;flex:none;"/> Individual</label>
+          <label style="display:flex; align-items:center; gap: 6px; text-transform:none; letter-spacing:0;"><input type="radio" name="pt-type" value="Corporate" style="width:16px;height:16px;flex:none;"/> Corporate / Insurance</label>
+        </div>
+      </div>
+
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Primary Contact</div>
+        <div class="zoho-input-group">
+          <select id="pt-salutation" class="salutation"><option>Mr.</option><option>Mrs.</option><option>Ms.</option><option>Dr.</option></select>
+          <input id="pt-name" placeholder="First Name / Full Name"/>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Phone</div>
+        <div class="zoho-input-group">
+          <select style="flex: 0 0 90px;"><option>+91 (IN)</option></select>
+          <input id="pt-phone" placeholder="Mobile Number (e.g. 9876543210)"/>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl">Age & Gender</div>
+        <div class="zoho-input-group">
+          <input id="pt-age" type="number" placeholder="Age (e.g. 45)"/>
+          <select id="pt-gender"><option>Male</option><option>Female</option><option>Other</option></select>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl">Blood Group</div>
+        <div class="zoho-input-group">
+          <select id="pt-blood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+      </div>
+      
+      <!-- Zoho Tabs -->
+      <div class="zoho-tabs">
+        <div class="zoho-tab active" onclick="switchZohoTab('m-patient', 'other', this)">Other Details</div>
+        <div class="zoho-tab" onclick="switchZohoTab('m-patient', 'address', this)">Address</div>
+        <div class="zoho-tab" onclick="switchZohoTab('m-patient', 'contacts', this)">Emergency Contacts</div>
+        <div class="zoho-tab" onclick="switchZohoTab('m-patient', 'medical', this)">Medical Info</div>
+      </div>
+      
+      <!-- Panel 1: Other Details -->
+      <div class="zoho-panel active" id="mp-other">
+        <div class="zoho-row">
+          <div class="zoho-lbl">Referred By</div>
+          <input id="pt-ref" placeholder="Doctor referral / patient name / walk-in"/>
+        </div>
+      </div>
+      
+      <!-- Panel 2: Address -->
+      <div class="zoho-panel" id="mp-address">
+        <div class="address-grid">
+          <div class="address-col">
+            <h4>Billing / Permanent Address</h4>
+            <div style="margin-bottom: 8px;">
+              <input id="pt-city" placeholder="City" style="width:100%; margin-bottom:8px;"/>
+              <textarea id="pt-address" placeholder="Street Address / Area details" style="width:100%; min-height:80px;"></textarea>
+            </div>
+          </div>
+          <div class="address-col">
+            <h4>Shipping / Temporary Address</h4>
+            <div style="margin-bottom: 8px;">
+              <input id="pt-temp-city" placeholder="City" style="width:100%; margin-bottom:8px;"/>
+              <textarea id="pt-temp-address" placeholder="Street Address / Area details" style="width:100%; min-height:80px;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Panel 3: Emergency Contacts -->
+      <div class="zoho-panel" id="mp-contacts">
+        <div style="overflow-x: auto;">
+          <table class="dynamic-table" id="emergency-contacts-table">
+            <thead>
+              <tr><th>SALUTATION</th><th>FIRST NAME</th><th>LAST NAME</th><th>EMAIL</th><th>MOBILE</th><th>ACTIONS</th></tr>
+            </thead>
+            <tbody id="emergency-contacts-body">
+              <!-- Dynamically populated or default blank row -->
+            </tbody>
+          </table>
+          <button class="btn btn-o btn-sm" style="margin-top: 10px;" onclick="addEmergencyContactRow()">+ Add Contact Person</button>
+        </div>
+      </div>
+      
+      <!-- Panel 4: Medical History -->
+      <div class="zoho-panel" id="mp-medical">
+        <div class="zoho-row zoho-row-top">
+          <div class="zoho-lbl">Chief Complaint</div>
+          <textarea id="pt-condition" placeholder="Describe symptoms, complaints, diagnoses..."></textarea>
+        </div>
+      </div>
+    </div>
+    
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="savePatient()">Save</button>
+      <button class="btn btn-o" onclick="closeModal('m-patient')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Book Appointment -->
+<div class="modal-bg" id="m-appointment">
+  <div class="modal modal-lg" style="width: 720px;">
+    <div class="modal-hd"><h3>New Appointment</h3><button class="xbtn" onclick="closeModal('m-appointment')">✕</button></div>
+    
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Patient</div>
+        <div class="zoho-input-group">
+          <select id="ap-patient"></select>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Date</div>
+        <div class="zoho-input-group">
+          <input id="ap-date" type="date"/>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Doctor / Therapist</div>
+        <div class="zoho-input-group">
+          <select id="ap-doctor"><option>Dr. Svasthira</option><option>Therapist A</option><option>Therapist B</option></select>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Treatment Type</div>
+        <div class="zoho-input-group">
+          <select id="ap-treatment">
+            <option>Panchakarma</option><option>Varma Treatment</option><option>Back Pain Therapy</option>
+            <option>Neck Pain Therapy</option><option>Weight Reduction</option><option>Skin Treatment</option>
+            <option>Hair Care</option><option>Arthritis Treatment</option><option>Frozen Shoulder</option>
+            <option>Reflexology</option><option>Yoga Session</option><option>Siddha Consultation</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="zoho-row zoho-row-top">
+        <div class="zoho-lbl">Select Time Slot</div>
+        <div style="flex: 1;">
+          <div class="slot-grid" id="slot-grid" style="padding:0"></div>
+          <input type="hidden" id="ap-time"/>
+        </div>
+      </div>
+      
+      <div class="zoho-row zoho-row-top" style="margin-top: 15px;">
+        <div class="zoho-lbl">Consultation Notes</div>
+        <textarea id="ap-notes" placeholder="Special instructions, session count..."></textarea>
+      </div>
+    </div>
+    
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="saveAppointment()">Save</button>
+      <button class="btn btn-o" onclick="closeModal('m-appointment')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generate Invoice -->
+<div class="modal-bg" id="m-bill">
+  <div class="modal modal-lg" style="width: 760px;">
+    <div class="modal-hd"><h3>New Invoice</h3><button class="xbtn" onclick="closeModal('m-bill')">✕</button></div>
+    
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Patient</div>
+        <div class="zoho-input-group">
+          <select id="bl-patient"></select>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Invoice Date</div>
+        <div class="zoho-input-group">
+          <input id="bl-date" type="date"/>
+        </div>
+      </div>
+      
+      <div class="zoho-row">
+        <div class="zoho-lbl">Payment Mode & Status</div>
+        <div class="zoho-input-group">
+          <select id="bl-mode"><option>UPI</option><option>Cash</option><option>Card</option><option>Net Banking</option></select>
+          <select id="bl-status"><option>Paid</option><option>Pending</option><option>Partial</option></select>
+        </div>
+      </div>
+      
+      <div style="margin-top: 25px; border-top: 1.5px solid var(--border); padding-top: 20px;">
+        <h4 style="font-size: 13px; font-weight: bold; margin-bottom: 12px; text-transform: uppercase; color: var(--muted)">Line Items</h4>
+        <div id="bill-items-container"></div>
+        <button class="btn btn-o btn-sm" style="margin-top:10px" onclick="addBillItem()">+ Add Line Item</button>
+      </div>
+      
+      <div style="display: flex; justify-content: flex-end; margin-top: 20px; font-size: 15px; font-weight: 800; border-top: 1.5px solid var(--border); padding-top: 15px;">
+        <span style="color: var(--muted); margin-right: 15px;">Total Payable:</span>
+        <span id="bill-total" style="color: var(--gm); font-size: 18px;">₹0</span>
+      </div>
+      
+      <div class="zoho-row zoho-row-top" style="margin-top: 20px;">
+        <div class="zoho-lbl">Invoice Notes</div>
+        <input id="bl-notes" placeholder="e.g. GST Healthcare 0% applies."/>
+      </div>
+    </div>
+    
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="saveBill()">Save Invoice</button>
+      <button class="btn btn-o" onclick="closeModal('m-bill')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Write Prescription -->
+<div class="modal-bg" id="m-rx">
+  <div class="modal modal-lg" style="width: 720px;">
+    <div class="modal-hd"><h3>Write Prescription</h3><button class="xbtn" onclick="closeModal('m-rx')">✕</button></div>
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Patient</div>
+        <div class="zoho-input-group">
+          <select id="rx-patient"></select>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Date</div>
+        <div class="zoho-input-group">
+          <input id="rx-date" type="date"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Diagnosis</div>
+        <div class="zoho-input-group">
+          <input id="rx-diagnosis" placeholder="e.g. Lumbar Spondylosis, Vata imbalance"/>
+        </div>
+      </div>
+      <div class="zoho-row zoho-row-top">
+        <div class="zoho-lbl zoho-lbl-req">Medicines / Kashayam</div>
+        <div class="zoho-input-group">
+          <textarea id="rx-medicines" placeholder="1. Dashamoola Kashayam 15ml × 2 daily&#10;2. Ksheerabala 101 — 1 cap at night&#10;3. Yogaraja Guggulu 2 tabs × 3 times" style="min-height: 100px;"></textarea>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">External Application / Oils</div>
+        <div class="zoho-input-group">
+          <input id="rx-external" placeholder="e.g. Mahanarayana Taila — apply on spine twice daily"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Diet Advice</div>
+        <div class="zoho-input-group">
+          <input id="rx-diet" placeholder="Avoid cold foods, light warm meals"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Next Review Date</div>
+        <div class="zoho-input-group">
+          <input id="rx-review" type="date"/>
+        </div>
+      </div>
+      <div class="zoho-row zoho-row-top">
+        <div class="zoho-lbl">Additional Notes</div>
+        <div class="zoho-input-group">
+          <textarea id="rx-notes" placeholder="Avoid heavy lifting, rest..." style="min-height: 60px;"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="savePrescription()">Save Prescription</button>
+      <button class="btn btn-o" onclick="closeModal('m-rx')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Patient View -->
+<div class="modal-bg" id="m-view-patient">
+  <div class="modal modal-lg">
+    <div class="modal-hd"><h3 id="pv-title">Patient Details</h3><button class="xbtn" onclick="closeModal('m-view-patient')">✕</button></div>
+    <div class="pdtabs">
+      <div class="pdtab active" onclick="pdTab('info',this)">Info</div>
+      <div class="pdtab" onclick="pdTab('appts',this)">Appointments</div>
+      <div class="pdtab" onclick="pdTab('rx',this)">Prescriptions</div>
+      <div class="pdtab" onclick="pdTab('bills',this)">Bills</div>
+    </div>
+    <div class="pdpanel active" id="pdp-info"></div>
+    <div class="pdpanel" id="pdp-appts"></div>
+    <div class="pdpanel" id="pdp-rx"></div>
+    <div class="pdpanel" id="pdp-bills"></div>
+  </div>
+</div>
+
+<!-- Add Inventory Item -->
+<div class="modal-bg" id="m-inventory">
+  <div class="modal modal-lg" style="width: 650px;">
+    <div class="modal-hd"><h3 id="m-inventory-title">Add Inventory Item</h3><button class="xbtn" onclick="closeModal('m-inventory')">✕</button></div>
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Item Name</div>
+        <div class="zoho-input-group">
+          <input id="inv-name" placeholder="e.g. Dashamoola Kashayam 200ml"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Category</div>
+        <div class="zoho-input-group">
+          <select id="inv-cat"><option>Kashayam</option><option>Taila / Oil</option><option>Churna</option><option>Tablets / Guggulu</option><option>Ghrita</option><option>Consumables</option><option>Equipment</option></select>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Unit</div>
+        <div class="zoho-input-group">
+          <select id="inv-unit"><option>Bottles</option><option>Strips</option><option>Packets</option><option>Kgs</option><option>Litres</option><option>Nos</option></select>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Current Stock</div>
+        <div class="zoho-input-group">
+          <input id="inv-qty" type="number" placeholder="50"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Min. Alert Level</div>
+        <div class="zoho-input-group">
+          <input id="inv-min" type="number" placeholder="10"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Unit Cost (₹)</div>
+        <div class="zoho-input-group">
+          <input id="inv-cost" type="number" placeholder="120"/>
+        </div>
+      </div>
+    </div>
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="saveInventoryItem()">Save Item</button>
+      <button class="btn btn-o" onclick="closeModal('m-inventory')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Expense -->
+<div class="modal-bg" id="m-expense">
+  <div class="modal modal-lg" style="width: 650px;">
+    <div class="modal-hd"><h3 id="m-expense-title">Add Expense</h3><button class="xbtn" onclick="closeModal('m-expense')">✕</button></div>
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Description</div>
+        <div class="zoho-input-group">
+          <input id="exp-desc" placeholder="e.g. Electricity bill — June"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Category</div>
+        <div class="zoho-input-group">
+          <select id="exp-cat"><option>Utilities</option><option>Medicines/Stock</option><option>Staff Salary</option><option>Equipment</option><option>Maintenance</option><option>Marketing</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Amount (₹)</div>
+        <div class="zoho-input-group">
+          <input id="exp-amt" type="number" placeholder="2500"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Date</div>
+        <div class="zoho-input-group">
+          <input id="exp-date" type="date"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Payment Mode</div>
+        <div class="zoho-input-group">
+          <select id="exp-mode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option></select>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Receipt/Invoice #</div>
+        <div class="zoho-input-group">
+          <input id="exp-ref" placeholder="Optional"/>
+        </div>
+      </div>
+    </div>
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="saveExpense()">Save Expense</button>
+      <button class="btn btn-o" onclick="closeModal('m-expense')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Staff -->
+<div class="modal-bg" id="m-staff">
+  <div class="modal modal-lg" style="width: 650px;">
+    <div class="modal-hd"><h3 id="m-staff-title">Add Staff Member</h3><button class="xbtn" onclick="closeModal('m-staff')">✕</button></div>
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Full Name</div>
+        <div class="zoho-input-group">
+          <input id="st-name" placeholder="e.g. Dr. Priya"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Role</div>
+        <div class="zoho-input-group">
+          <select id="st-role"><option>Doctor</option><option>Senior Therapist</option><option>Therapist</option><option>Receptionist</option><option>Pharmacist</option><option>Helper</option></select>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Specialization</div>
+        <div class="zoho-input-group">
+          <input id="st-spec" placeholder="e.g. Panchakarma, Varma"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Phone</div>
+        <div class="zoho-input-group">
+          <input id="st-phone" placeholder="+91 98765 43210"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Monthly Salary (₹)</div>
+        <div class="zoho-input-group">
+          <input id="st-sal" type="number" placeholder="25000"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Joined Date</div>
+        <div class="zoho-input-group">
+          <input id="st-join" type="date"/>
+        </div>
+      </div>
+    </div>
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="saveStaff()">Save Staff</button>
+      <button class="btn btn-o" onclick="closeModal('m-staff')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Treatment Modal -->
+<div class="modal-bg" id="m-treatment">
+  <div class="modal modal-lg" style="width: 650px;">
+    <div class="modal-hd"><h3 id="m-treatment-title">Add Treatment</h3><button class="xbtn" onclick="closeModal('m-treatment')">✕</button></div>
+    <div class="zoho-form">
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Treatment Name</div>
+        <div class="zoho-input-group">
+          <input id="tr-name" placeholder="e.g. Panchakarma"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Sessions</div>
+        <div class="zoho-input-group">
+          <input id="tr-sessions" type="number" placeholder="5"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl zoho-lbl-req">Default Rate (₹)</div>
+        <div class="zoho-input-group">
+          <input id="tr-rate" type="number" placeholder="600"/>
+        </div>
+      </div>
+      <div class="zoho-row">
+        <div class="zoho-lbl">Category</div>
+        <div class="zoho-input-group">
+          <select id="tr-cat"><option>Detox</option><option>Neuro</option><option>Ortho</option><option>Wellness</option><option>Derma</option><option>Consultation</option></select>
+        </div>
+      </div>
+      <div class="zoho-row zoho-row-top">
+        <div class="zoho-lbl">Description</div>
+        <div class="zoho-input-group">
+          <textarea id="tr-desc" placeholder="Brief description of the treatment..." style="min-height: 80px;"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="zoho-actions">
+      <button class="btn btn-save" onclick="saveTreatment()">Save Treatment</button>
+      <button class="btn btn-o" onclick="closeModal('m-treatment')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
